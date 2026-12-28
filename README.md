@@ -1,13 +1,14 @@
 # Ashfall Haven
 
-A Township-style post-apocalyptic town builder for the browser. Clear the rubble, grow food, raise animals, repair ruined buildings, and turn a fog-choked settlement into a haven — one harvest, one order, one survivor at a time.
+A Township-style post-apocalyptic town builder for the browser. Clear the rubble, grow food, raise animals, repair ruined buildings, and turn an ash-covered settlement into a haven — one harvest, one order, one survivor at a time.
 
 Built as a static HTML/CSS/JavaScript game with [Phaser 3](https://phaser.io/) (v3.60.0, MIT) loaded from the jsDelivr CDN. No build step, no server, no account. Mobile-first and designed to play well on iPhone, but equally at home with a mouse on desktop.
 
 
 ## Features
 
-- **Isometric ruined town** — pan and zoom around an ash-covered, foggy settlement waiting to be reclaimed.
+- **Hand-painted isometric town** — pan and zoom around a warm, lush, reclaimed settlement with painted buildings, paths, plaza, pond and gardens.
+- **Readable map** — plot pads under every lot, name/status labels (toggle with 🏷️), progress rings and bouncing ready badges, a selection ring, and a tutorial arrow pointing at your next job.
 - **Clear rubble** to free up land and recover useful scrap.
 - **Farming** — plant and harvest crops on real-timestamp timers, so growth continues while you're away.
 - **Animals** — keep chickens, cows, goats, and pigs for eggs, milk, wool, and more.
@@ -85,7 +86,7 @@ ashfall-haven/
 ├── css/style.css               # HUD, menus and sheet styling (mobile-first)
 ├── js/data.js                  # Items, crops, animals, buildings, recipes, quests
 ├── js/game.js                  # Phaser scene, town rendering, UI panels, save system
-├── js/assets-data-1.js … -9.js # Sprite art embedded as data URIs, split for upload limits
+├── js/assets-data-1.js … -26.js # Painted sprite art embedded as WebP data URIs, split for upload limits
 ├── assets/licenses/            # Licence files for the bundled art packs
 ├── README.md
 ├── CREDITS.md
@@ -120,10 +121,10 @@ Ideas for future updates, roughly in order of appetite:
 
 ## Credits
 
-Art is from Kenney's CC0 packs, the engine is Phaser 3 (MIT), and some crop, tree, rubble, and UI art is drawn in code. Full details are in [CREDITS.md](CREDITS.md).
+Art v2 is original generated hand-painted sprites made for this project, plus Kenney Food Kit icons (CC0); the engine is Phaser 3 (MIT), and some crop/UI details are drawn in code. Full details are in [CREDITS.md](CREDITS.md).
 
 Ashfall Haven is an original game inspired by the town-builder genre. It contains no assets from Township or any other Playrix game.
 
 ## Licence
 
-The code in this repository is released under the [MIT Licence](LICENSE). Third-party art remains under its own licence (CC0 1.0) — see [CREDITS.md](CREDITS.md).
+The code in this repository is released under the [MIT Licence](LICENSE). Kenney's icons remain CC0 1.0 — see [CREDITS.md](CREDITS.md).
