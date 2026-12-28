@@ -1,4 +1,16 @@
 'use strict';
+/* Surface runtime errors as a slim banner instead of a silent frozen screen. */
+window.addEventListener('error',e=>{
+ try{
+  let b=document.getElementById('errorBanner');
+  if(!b){ b=document.createElement('div'); b.id='errorBanner';
+   b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;background:#b3382c;color:#fff;'+
+    'font:600 12px Nunito,sans-serif;padding:6px 10px;text-align:center';
+   document.body.appendChild(b); }
+  b.textContent='Something hiccuped: '+((e&&e.message)||'unknown error')+' — tap to dismiss';
+  b.onclick=()=>b.remove();
+ }catch(_){}
+});
 /* Ashfall Haven — Phaser 3 isometric town builder.
   Art: original AI-generated hand-painted sprites (see CREDITS.md) + code-drawn crops/icons.
   v3: open spaced-out world (28x22), free placement + movable buildings, minimal on-screen text. */
@@ -76,6 +88,24 @@ let S;
 try { S = JSON.parse(localStorage.getItem(SAVE_KEY)) || defaultState(); }
 catch(e){ S = defaultState(); }
 if(!S || S.version!==1 || !Array.isArray(S.lots)) S = defaultState();
+(function sanitize(){
+ const d=defaultState();
+ ['caps','xp','pop','barnCap','nextRaid','raidCount','lastFed'].forEach(k=>{ if(!Number.isFinite(S[k])) S[k]=d[k]; });
+ if(!S.inv||typeof S.inv!=='object') S.inv=d.inv;
+ if(!S.stats||typeof S.stats!=='object') S.stats=d.stats;
+ Object.keys(d.stats).forEach(k=>{ if(!Number.isFinite(S.stats[k])) S.stats[k]=0; });
+ if(!Array.isArray(S.orders)) S.orders=[];
+ if(!Array.isArray(S.questsClaimed)) S.questsClaimed=[];
+ S.lots=S.lots.filter(l=>l&&['building','field','pen','rubble','empty'].includes(l.type)
+  &&Number.isFinite(l.x)&&Number.isFinite(l.y)
+  &&(l.type!=='building'||BUILDINGS[l.kind])
+  &&(l.type!=='field'||!l.crop||CROPS[l.crop])
+  &&(l.type!=='pen'||!l.animal||ANIMALS[l.animal]));
+ S.lots.forEach((l,i)=>{ if(!l.id) l.id='lot-fix'+i;
+  if(l.type==='building'&&!Array.isArray(l.queue)) l.queue=[];
+  if(l.queue) l.queue=l.queue.filter(q=>q&&RECIPES[q.recipe]&&Number.isFinite(q.readyAt));
+  if(!Number.isFinite(l.readyAt)) l.readyAt=0; });
+})();
 if(S.mapV!==3){
  /* Migrate a v2 save: keep every building/field/pen/rubble and its state,
    drop the old fixed empty lots, and spread everything over the open map. */
@@ -106,8 +136,8 @@ if(S.mapV!==3){
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
 function level(){ let l=1; LEVELS.forEach((need,i)=>{ if(S.xp>=need) l=i+1; }); return l; }
 function xpNext(){ const l=level(); return LEVELS[l] ?? null; }
-function popCap(){ return 6 + S.lots.filter(l=>l.type==='building'&&!l.ruined).reduce((a,l)=>a+(BUILDINGS[l.kind].pop||0),0); }
-function defence(){ return 4 + S.lots.filter(l=>l.type==='building'&&!l.ruined).reduce((a,l)=>a+(BUILDINGS[l.kind].defence||0),0) + Math.floor(S.pop/3); }
+function popCap(){ return 6 + S.lots.filter(l=>l.type==='building'&&!l.ruined).reduce((a,l)=>a+((BUILDINGS[l.kind]||{}).pop||0),0); }
+function defence(){ return 4 + S.lots.filter(l=>l.type==='building'&&!l.ruined).reduce((a,l)=>a+((BUILDINGS[l.kind]||{}).defence||0),0) + Math.floor(S.pop/3); }
 function foodTotal(){ return Object.entries(S.inv).reduce((a,[id,n])=>a+(ITEMS[id]?ITEMS[id].food*n:0),0); }
 function barnUsed(){ return Object.values(S.inv).reduce((a,n)=>a+n,0); }
 function addItem(id,n){ S.inv[id]=(S.inv[id]||0)+n; if(S.inv[id]<=0) delete S.inv[id]; }
@@ -245,15 +275,18 @@ class HavenScene extends Phaser.Scene{
   const blobUrl=uri=>{ const comma=uri.indexOf(','), mime=uri.slice(5,uri.indexOf(';')), bin=atob(uri.slice(comma+1));
    const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
    return URL.createObjectURL(new Blob([bytes],{type:mime})); };
-  Object.keys(window.ASSETS).forEach(key=>this.load.image(key,blobUrl(window.ASSETS[key])));
+  Object.keys(window.ASSETS||{}).forEach(key=>{ try{ this.load.image(key,blobUrl(window.ASSETS[key])); }
+   catch(err){ console.warn('asset decode failed',key,err); } });
   this.load.on('progress',p=>{ $('loadingFill').style.width=(5+p*95)+'%'; });
   this.load.on('loaderror',f=>console.warn('asset failed',f.key));
  }
  create(){
   window.__scene=this;
   generateTextures(this);
-  this.drawTerrain(); this.drawDecor(); this.refreshLots();
-  this.spawnWanderers(); this.atmosphere();
+  this.drawTerrain();
+  try{ this.drawDecor(); }catch(err){ console.warn('decor failed',err); }
+  this.refreshLots();
+  try{ this.spawnWanderers(); this.atmosphere(); }catch(err){ console.warn('ambient failed',err); }
   const cam=this.cameras.main;
   cam.setBackgroundColor('#9cc47e');
   const tl=iso(-2,0), br=iso(WORLD_W,0), bt=iso(0,WORLD_H), bb=iso(WORLD_W,WORLD_H);
@@ -283,7 +316,7 @@ class HavenScene extends Phaser.Scene{
   for(let y=0;y<WORLD_H;y++) for(let x=0;x<WORLD_W;x++){
    const p=iso(x,y), key=this.terrainAt(x,y);
    const t=this.add.image(p.x,p.y,key).setOrigin(.5,0).setDepth(x+y);
-   t.setDisplaySize(TILE_W*1.07,TILE_H*1.07);
+   const ts=key==='tile-grass'?1.18:1.07; t.setDisplaySize(TILE_W*ts,TILE_H*ts);
    if(key==='tile-grass'){
     if((x+y)%2===0) t.setFlipX(true);
     t.setTint([0xffffff,0xf8ffe9,0xf1fad9,0xffffff,0xf5fbe2][(x*3+y*7)%5]);
@@ -338,10 +371,9 @@ class HavenScene extends Phaser.Scene{
  plotPad(cont,lot){
   if(lot.type==='field') return;
   const g=this.add.graphics(), pts=this.footprintPoints(lot);
-  g.fillStyle(0xf7e7bd,lot.type==='rubble'?.55:.8);
-  g.lineStyle(2.5,0xc98d4b,.55);
+  g.fillStyle(0xd9c48f,lot.type==='rubble'?.35:.42);
   g.beginPath(); g.moveTo(pts[0].x,pts[0].y); pts.slice(1).forEach(p=>g.lineTo(p.x,p.y)); g.closePath();
-  g.fillPath(); g.strokePath(); cont.add(g);
+  g.fillPath(); cont.add(g);
  }
  selectionRing(cont,lot){
   const g=this.add.graphics(), pts=this.footprintPoints(lot);
@@ -351,14 +383,26 @@ class HavenScene extends Phaser.Scene{
   this.tweens.add({targets:g,alpha:.45,duration:560,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
  }
  renderLot(lot){
-  const old=this.lotViews.get(lot.id); if(old) old.destroy();
-  const oldOverlay=this.overlayViews.get(lot.id); if(oldOverlay) oldOverlay.destroy();
+  try{ this.renderLotInner(lot); }
+  catch(err){ console.warn('renderLot failed',lot&&lot.id,err); }
+ }
+ renderLotInner(lot){
+  const killView=v=>{ if(!v) return;
+   try{ (v.list||[]).forEach(c=>this.tweens.killTweensOf(c)); this.tweens.killTweensOf(v); }catch(_){}
+   v.destroy(); };
+  killView(this.lotViews.get(lot.id));
+  killView(this.overlayViews.get(lot.id));
   const p=this.lotCenter(lot);
   const cont=this.add.container(p.x,p.y).setDepth(this.lotDepth(lot));
   const overlay=this.add.container(p.x,p.y).setDepth(700+(lot.x+lot.y));
   this.overlayViews.set(lot.id,overlay);
   this.plotPad(cont,lot);
-  cont.add(this.add.image(0,86,'shadow').setDisplaySize(210,92).setAlpha(.65));
+  cont.add(this.add.image(0,88,'shadow').setDisplaySize(250,104).setAlpha(.7));
+  if(lot.type!=='field'){ const tg=this.add.graphics();
+   for(let i=0;i<14;i++){ const tx=-105+((i*37+lot.x*13)%210), ty=78+((i*17+lot.y*7)%26);
+    tg.lineStyle(3,0x4e9a3a,.9); tg.lineBetween(tx,ty,tx-4,ty-11); tg.lineBetween(tx+4,ty,tx+8,ty-10);
+    if(i%4===0){ tg.fillStyle([0xffd23a,0xff8fb3,0xffffff][i%3],1); tg.fillCircle(tx+2,ty-12,3.4); } }
+   cont.add(tg); }
   const addImg=(key,x,y,w,h,originY=1)=>{ const im=this.add.image(x,y,key).setOrigin(.5,originY);
    if(w) im.setDisplaySize(w,h||w*(im.height/im.width)); cont.add(im); return im; };
   const addH=(key,x,y,h)=>{ const im=this.add.image(x,y,key).setOrigin(.5,1);
@@ -486,6 +530,9 @@ class HavenScene extends Phaser.Scene{
    onComplete:()=>{ bob.stop(); this.time.delayedCall(rand(800,3000),()=>this.wander(sprite)); }});
  }
  atmosphere(){
+  const grade=this.add.graphics().setDepth(640).setScrollFactor(0);
+  grade.fillGradientStyle(0xffdf9e,0xffdf9e,0xff9e5e,0xff9e5e,.10,.10,.05,.05);
+  grade.fillRect(-innerWidth,-innerHeight,innerWidth*3,innerHeight*3);
   const sun=this.add.circle(-760,-480,190,0xffdf9e,.35).setDepth(600).setScrollFactor(.2);
   this.tweens.add({targets:sun,alpha:.24,duration:4800,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
   this.add.particles(0,-520,'ashdot',{
@@ -611,15 +658,14 @@ class HavenScene extends Phaser.Scene{
  }
  tick(){
   this.tickCount=(this.tickCount||0)+1;
-  this.updateTutorialTarget();
   let changed=false;
-  S.lots.forEach(lot=>{
+  S.lots.forEach(lot=>{ try{
    const wasReady=lot._readyShown;
    const isReady=(lot.type==='field'&&lot.crop&&lot.readyAt<=now())||(lot.type==='pen'&&lot.readyAt&&lot.readyAt<=now())||(lot.type==='building'&&(lot.queue||[]).some(q=>q.readyAt<=now()));
    if(isReady&&!wasReady){ lot._readyShown=true; this.renderLot(lot); }
    if(!isReady&&wasReady){ lot._readyShown=false; }
    if((lot.type==='field'&&lot.crop&&lot.readyAt>now())||(lot.type==='pen'&&lot.readyAt>now())||(lot.type==='building'&&(lot.queue||[]).some(q=>q.readyAt>now())&&(this.tickCount||0)%5===0)) this.renderLot(lot);
-  });
+  }catch(err){ console.warn('tick lot failed',lot&&lot.id,err); } });
   // survivors eat + arrive
   if(now()-S.lastFed>5*60*1000){
    S.lastFed=now();
