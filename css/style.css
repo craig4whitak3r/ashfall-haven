@@ -91,3 +91,19 @@ button{font-family:inherit;cursor:pointer}
   #bottomNav button span{font-size:20px}
   .icon-btn{width:34px;height:34px;font-size:15px}
 }
+
+/* Graphics v2 polish */
+body{background:#8fbf6d}
+#hud{background:linear-gradient(180deg,rgba(43,58,28,.72),rgba(43,58,28,.28) 72%,transparent)}
+.brand{background:linear-gradient(180deg,#7a5636,#54381e);border-color:#e8b96a;border-radius:16px}
+.level-pill,.res,.icon-btn{background:rgba(255,248,232,.92);border-color:#d9a856;color:#5a3a12;box-shadow:0 4px 14px rgba(62,42,16,.28),inset 0 1px 0 #fff}
+.res b{color:#7a4a16}
+.icon-btn{color:#5a3a12}
+#bottomNav{background:linear-gradient(180deg,rgba(255,250,238,.97),rgba(247,227,184,.97));border-color:#d9a856}
+#bottomNav button{background:linear-gradient(180deg,#fffdf4,#ffe9bd);color:#6b4214;box-shadow:inset 0 1px 0 #fff,0 3px 0 #d9a856}
+#sheet{background:linear-gradient(180deg,#fffaf0,#f7e3b8)}
+.card{border-radius:20px}
+.thumb{filter:drop-shadow(0 4px 4px rgba(90,58,18,.32))}
+#loading{background:radial-gradient(ellipse at 50% 30%,#cdeac0,#7fb069 48%,#3f6128 100%)}
+.loading-card h1{color:#fff7e8;text-shadow:0 3px 0 #527a35}
+.loading-card p{color:#f4ffd9}
