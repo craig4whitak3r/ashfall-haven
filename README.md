@@ -87,7 +87,7 @@ ashfall-haven/
 ├── css/style.css               # HUD, menus and sheet styling (mobile-first)
 ├── js/data.js                  # Items, crops, animals, buildings, recipes, quests
 ├── js/game.js                  # Phaser scene, town rendering, UI panels, save system
-├── js/assets-data-1.js … -26.js # Painted sprite art embedded as WebP data URIs, split for upload limits
+├── js/assets-data-1.js … -16.js # Cartoon sprite art embedded as WebP data URIs, split for upload limits
 ├── assets/licenses/            # Licence files for the bundled art packs
 ├── README.md
 ├── CREDITS.md
@@ -122,10 +122,10 @@ Ideas for future updates, roughly in order of appetite:
 
 ## Credits
 
-Art v2 is original generated hand-painted sprites made for this project, plus Kenney Food Kit icons (CC0); the engine is Phaser 3 (MIT), and some crop/UI details are drawn in code. Full details are in [CREDITS.md](CREDITS.md).
+Art v4 is original generated flat-cartoon sprites made for this project (the egg icon and some crop/UI details are drawn in code); the engine is Phaser 3 (MIT). Full details are in [CREDITS.md](CREDITS.md).
 
 Ashfall Haven is an original game inspired by the town-builder genre. It contains no assets from Township or any other Playrix game.
 
 ## Licence
 
-The code in this repository is released under the [MIT Licence](LICENSE). Kenney's icons remain CC0 1.0 — see [CREDITS.md](CREDITS.md).
+The code in this repository is released under the [MIT Licence](LICENSE) — see [CREDITS.md](CREDITS.md).
