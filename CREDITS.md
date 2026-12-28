@@ -4,7 +4,7 @@ Ashfall Haven is built with free and open assets and libraries. Thank you to eve
 
 ## Art — Kenney (CC0 1.0)
 
-The following asset packs by **Kenney** ([kenney.nl](https://kenney.nl)) provide the game's sprites. The sprite images are embedded as base64 data URIs in `js/assets-data.js` (so the repository stays text-only); they are unmodified PNGs from the credited CC0 packs below, with their licence files kept in `assets/licenses/`:
+The following asset packs by **Kenney** ([kenney.nl](https://kenney.nl)) provide the game's sprites. The sprite images are embedded as base64 data URIs split across `js/assets-data-1.js` … `js/assets-data-9.js` (so the repository stays text-only); they are unmodified PNGs from the credited CC0 packs below, with their licence files kept in `assets/licenses/`:
 
 | Pack | Used for |
 | --- | --- |
@@ -28,7 +28,7 @@ Some crop, tree, rubble, and UI art is drawn procedurally in code as part of thi
 
 ## Engine — Phaser 3 (MIT)
 
-- **Phaser 3** — HTML5 game framework, bundled unmodified at `js/vendor/phaser.min.js` (v3.60.0).
+- **Phaser 3** — HTML5 game framework (v3.60.0), loaded from the jsDelivr CDN (`cdn.jsdelivr.net/npm/phaser@3.60.0`).
 - **Website:** [phaser.io](https://phaser.io/)
 - **Licence:** [MIT Licence](https://github.com/phaserjs/phaser/blob/master/license.txt)
 
