@@ -2,7 +2,7 @@
 
 A Township-style post-apocalyptic town builder for the browser. Clear the rubble, grow food, raise animals, repair ruined buildings, and turn a fog-choked settlement into a haven — one harvest, one order, one survivor at a time.
 
-Built as a static HTML/CSS/JavaScript game with [Phaser 3](https://phaser.io/) bundled in `js/vendor/`. No build step, no server, no account. Mobile-first and designed to play well on iPhone, but equally at home with a mouse on desktop.
+Built as a static HTML/CSS/JavaScript game with [Phaser 3](https://phaser.io/) (v3.60.0, MIT) loaded from the jsDelivr CDN. No build step, no server, no account. Mobile-first and designed to play well on iPhone, but equally at home with a mouse on desktop.
 
 
 ## Features
@@ -67,31 +67,26 @@ npx serve .
 
 Then open the URL it prints (usually <http://localhost:3000>).
 
-> Opening `index.html` directly from disk (`file://`) may not work in every browser due to asset-loading restrictions — a local server as above is recommended. Phaser 3 is bundled locally, so the game itself needs no CDN.
+> Opening `index.html` directly from disk (`file://`) may not work in every browser due to asset-loading restrictions — a local server as above is recommended. Phaser 3 loads from the jsDelivr CDN, so an internet connection is needed for the engine (sprite art is embedded in the repo).
 
 ## Deploy to GitHub Pages
 
-A GitHub Actions workflow is included at [`.github/workflows/pages.yml`](.github/workflows/pages.yml) that publishes the repository root as a static site.
-
 1. Push this repository to GitHub.
 2. In the repository, go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Push to the `main` branch (or run the workflow manually from the **Actions** tab via **Run workflow**).
-5. When the workflow finishes, your game will be live at `https://<your-username>.github.io/<repository-name>/`.
-
-**Alternative (branch deployment):** in **Settings → Pages**, choose **Deploy from a branch**, select the `main` branch and the `/ (root)` folder, and save. GitHub will serve the repository root directly without the workflow.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Select the `main` branch and the `/ (root)` folder, then save.
+5. Your game will be live at `https://<your-username>.github.io/<repository-name>/`.
 
 ## Project structure
 
 ```text
 ashfall-haven/
-├── index.html                  # Entry point — loads bundled Phaser 3 and the game
+├── index.html                  # Entry point — loads Phaser 3 from CDN and the game
 ├── css/style.css               # HUD, menus and sheet styling (mobile-first)
 ├── js/data.js                  # Items, crops, animals, buildings, recipes, quests
 ├── js/game.js                  # Phaser scene, town rendering, UI panels, save system
-├── js/assets-data.js           # Sprite art embedded as data URIs (text-only repo)
+├── js/assets-data-1.js … -9.js # Sprite art embedded as data URIs, split for upload limits
 ├── assets/licenses/            # Licence files for the bundled art packs
-├── .github/workflows/pages.yml # GitHub Pages deployment workflow
 ├── README.md
 ├── CREDITS.md
 ├── LICENSE                     # MIT licence for the code
