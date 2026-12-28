@@ -1,30 +1,23 @@
 # Credits
 
-Ashfall Haven is built with original art plus a small set of free assets. Thank you to everyone below.
+Ashfall Haven is built with original art. Thank you to everyone below.
 
-## Art v2 — original generated paintings
+## Art v4 — original generated cartoon sprites
 
 The town's buildings, ruined structures, terrain tiles, trees, animals, survivors,
-crops and props are **original hand-painted-style sprites generated for this project**
-with an AI image model, then sliced, chroma-keyed, resized and embedded as WebP
-data URIs split across `js/assets-data-1.js` … `js/assets-data-26.js` (so the
+crops, props and food icons are **original flat-cartoon sprites generated for this
+project** with an AI image model, then sliced, chroma-keyed, resized and embedded as
+WebP data URIs split across `js/assets-data-1.js` … `js/assets-data-16.js` (so the
 repository stays text-only). They were created from text prompts describing a warm,
-hopeful, reclaimed post-apocalyptic town and are not derived from Township or any
-other existing game's assets.
-
-## Food icons — Kenney (CC0 1.0)
-
-A small set of food/item icons in the barn and order panels comes from Kenney's
-**Food Kit** ([kenney.nl](https://kenney.nl)), embedded alongside the painted art.
-Its licence file is kept in `assets/licenses/kenney-food-kit.txt`.
-
-- **Author:** Kenney (kenney.nl)
-- **Licence:** [Creative Commons Zero v1.0 Universal (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/) — public domain dedication. Attribution is not required; this credit is given gladly anyway.
+hopeful, reclaimed post-apocalyptic town in a cheerful cartoon style and are not
+derived from Township or any other existing game's assets. (Earlier versions used
+Kenney Food Kit icons; the current art replaces them, and the old licence file is
+kept in `assets/licenses/` for the record.)
 
 ## Code-drawn art
 
-Some crop stages, shadows, status rings, plot pads and UI details are drawn
-procedurally in code as part of this project and are covered by the project's
+The egg icon, some crop stages, shadows, status rings, plot pads and UI details are
+drawn procedurally in code as part of this project and are covered by the project's
 [MIT Licence](LICENSE).
 
 ## Engine — Phaser 3 (MIT)
@@ -42,5 +35,5 @@ not affiliated with or endorsed by Playrix.
 ## Project licence
 
 The code in this repository is released under the [MIT Licence](LICENSE)
-(© 2026 Craig / Ashfall Haven contributors). Kenney's Food Kit icons remain
-CC0 1.0, and Phaser 3 remains MIT-licensed by its authors.
+(© 2026 Craig / Ashfall Haven contributors). Phaser 3 remains MIT-licensed by
+its authors.
