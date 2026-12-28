@@ -7,8 +7,9 @@ Built as a static HTML/CSS/JavaScript game with [Phaser 3](https://phaser.io/) (
 
 ## Features
 
-- **Hand-painted isometric town** — pan and zoom around a warm, lush, reclaimed settlement with painted buildings, paths, plaza, pond and gardens.
-- **Readable map** — plot pads under every lot, name/status labels (toggle with 🏷️), progress rings and bouncing ready badges, a selection ring, and a tutorial arrow pointing at your next job.
+- **Open, spaced-out map** — a 28×22 hand-painted world of meadows, forest edges, a river and pond, with roads and a plaza that never run under buildings. Pan and pinch-zoom; the farm sits in its own meadow.
+- **Free placement & moving** — drag new buildings to any open spot, and long-press (or use Move) to relocate buildings, fields and pens any time. Green means it fits.
+- **Calm, minimal screen** — no labels or captions over the town; small status icons and progress rings only, a slim one-row HUD, and a bottom menu that fits the phone.
 - **Clear rubble** to free up land and recover useful scrap.
 - **Farming** — plant and harvest crops on real-timestamp timers, so growth continues while you're away.
 - **Animals** — keep chickens, cows, goats, and pigs for eggs, milk, wool, and more.
@@ -23,7 +24,7 @@ Built as a static HTML/CSS/JavaScript game with [Phaser 3](https://phaser.io/) (
 
 ## How to play
 
-1. **Follow the tutorial** — it walks you through clearing your first rubble, planting your first crop, and completing your first order.
+1. **Follow the hint line** at the top — it suggests your next job (dismiss it any time).
 2. **Clear rubble** to open up plots and recover scrap for repairs.
 3. **Plant crops** and wait for them to grow (timers use real time, so check back later).
 4. **Feed animals** and collect what they produce.
